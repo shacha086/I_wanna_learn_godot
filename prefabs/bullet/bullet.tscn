@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://dfoqobvmlcvh"]
+
+[ext_resource type="Texture2D" uid="uid://u77ix6rkxyc6" path="res://sprites/bullet/sprBullet_strip2.png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://bayp8x82eyi1r" path="res://prefabs/bullet/bullet.gd" id="1_v8qja"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8qja"]
+atlas = ExtResource("1_v7oki")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4vbm"]
+atlas = ExtResource("1_v7oki")
+region = Rect2(8, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2b2rl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8qja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4vbm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v7oki"]
+radius = 4.0
+
+[node name="Bullet" type="Area2D"]
+collision_mask = 2
+input_pickable = false
+script = ExtResource("1_v8qja")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_2b2rl")
+autoplay = "default"
+frame_progress = 0.625161
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_v7oki")
